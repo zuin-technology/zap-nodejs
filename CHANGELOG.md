@@ -18,6 +18,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `zuin-technology/zap-nodejs`. Install the new name; `@reflective-technology/zap-nodejs` gets no
   further releases.
 
+### Fixed
+
+- The published package works again. 3.2.0's bundles were not bundled: they required `./logger`,
+  which is not in the package, and `tslib`, which is not a dependency, so loading the package threw.
+  Its type declarations were under `dist/types/src/`, not at `dist/types/index.d.ts` where
+  `package.json` points. The build uses `tsconfig.build.json`, which covers only `src` with ES
+  module settings.
+
 ## [3.2.0] - 2026-09-18
 
 ### Changed

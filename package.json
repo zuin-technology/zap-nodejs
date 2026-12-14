@@ -27,7 +27,7 @@
     "url": "https://github.com/zuin-technology/zap-nodejs/issues"
   },
   "scripts": {
-    "build": "rm -rf dist/cjs && rollup -c && tsc --emitDeclarationOnly --declaration --declarationMap --outDir dist/types",
+    "build": "rm -rf dist/cjs && rollup -c && tsc -p tsconfig.build.json --emitDeclarationOnly --declaration --declarationMap --outDir dist/types",
     "test": "vitest",
     "coverage": "vitest run --coverage",
     "eslint": "eslint --fix \"{src,tests}/**/*.ts\" \"*.{js,mjs,cjs}\""

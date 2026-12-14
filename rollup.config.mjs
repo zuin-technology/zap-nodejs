@@ -16,7 +16,7 @@ export default [
         sourcemap: true,
       },
     ],
-    plugins: [typescript(), terser()],
-    external: ['on-finished', 'on-headers', 'path'],
+    plugins: [typescript({ tsconfig: './tsconfig.build.json' }), terser()],
+    external: ['on-finished', 'on-headers', 'node:path'],
   },
 ];
