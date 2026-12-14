@@ -1,4 +1,4 @@
-# @reflective-technology/zap-nodejs
+# @zuin-technology/zap
 
 A lightweight Node.js logger with structured logging and Express middleware, designed to match the format and philosophy of [go.uber.org/zap](https://go.uber.org/zap).
 
@@ -11,11 +11,11 @@ A lightweight Node.js logger with structured logging and Express middleware, des
 ## Installation
 
 ```bash
-npm install @reflective-technology/zap-nodejs
+npm install @zuin-technology/zap
 # or
-yarn add @reflective-technology/zap-nodejs
+yarn add @zuin-technology/zap
 # or
-pnpm add @reflective-technology/zap-nodejs
+pnpm add @zuin-technology/zap
 ```
 
 ## Usage
@@ -23,7 +23,7 @@ pnpm add @reflective-technology/zap-nodejs
 ### Basic Logger
 
 ```javascript
-import Logger from '@reflective-technology/zap-nodejs'
+import Logger from '@zuin-technology/zap'
 
 const logger = new Logger()
 
@@ -34,7 +34,7 @@ logger.error('This is an error message', { error: 'Something went wrong' })
 ### HTTP Middleware
 
 ```javascript
-import Logger from '@reflective-technology/zap-nodejs'
+import Logger from '@zuin-technology/zap'
 import express from 'express'
 
 const app = express()
@@ -86,10 +86,10 @@ This project is licensed under the [MIT License](LICENSE).
 
 ## Contributing
 
-Contributions are welcome! Please open an issue or submit a pull request on [GitHub](https://github.com/Reflective-Technology/zap-nodejs).
+Contributions are welcome! Please open an issue or submit a pull request on [GitHub](https://github.com/zuin-technology/zap-nodejs).
 
 ## Links
 
-- [Homepage](https://github.com/Reflective-Technology/zap-nodejs)
-- [Issues](https://github.com/Reflective-Technology/zap-nodejs/issues)
+- [Homepage](https://github.com/zuin-technology/zap-nodejs)
+- [Issues](https://github.com/zuin-technology/zap-nodejs/issues)
 - [go.uber.org/zap](https://go.uber.org/zap)
