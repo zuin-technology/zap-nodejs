@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.2.1] - 2026-12-14
+
+The first release of `@zuin-technology/zap` from CI. Its 3.2.0 was published by hand from the same
+code, so that npm trusted publishing could be set up for the new package.
+
 ### Added
 
 - `express` (`^5.0.0`) as an optional peer dependency. The middleware's `next` parameter is typed as
@@ -20,11 +25,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- The published package works again. 3.2.0's bundles were not bundled: they required `./logger`,
-  which is not in the package, and `tslib`, which is not a dependency, so loading the package threw.
-  Its type declarations were under `dist/types/src/`, not at `dist/types/index.d.ts` where
-  `package.json` points. The build uses `tsconfig.build.json`, which covers only `src` with ES
-  module settings.
+- The package loads, and its types resolve. `@reflective-technology/zap-nodejs` 3.2.0's bundles were
+  not bundled: they required `./logger`, which is not in the package, and `tslib`, which is not a
+  dependency, so loading the package threw. Its type declarations were under `dist/types/src/`, not
+  at `dist/types/index.d.ts` where `package.json` points. The build uses `tsconfig.build.json`,
+  which covers only `src` with ES module settings.
 
 ## [3.2.0] - 2026-09-18
 
@@ -118,7 +123,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Node.js 18 support.
 
-[unreleased]: https://github.com/zuin-technology/zap-nodejs/compare/v3.2.0...HEAD
+[unreleased]: https://github.com/zuin-technology/zap-nodejs/compare/v3.2.1...HEAD
+[3.2.1]: https://github.com/zuin-technology/zap-nodejs/compare/v3.2.0...v3.2.1
 [3.2.0]: https://github.com/zuin-technology/zap-nodejs/compare/v3.1.0...v3.2.0
 [3.1.0]: https://github.com/zuin-technology/zap-nodejs/compare/v3.0.3...v3.1.0
 [3.0.3]: https://github.com/zuin-technology/zap-nodejs/compare/v3.0.2...v3.0.3
