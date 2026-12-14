@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- The package is published as `@zuin-technology/zap-nodejs`, and the repository moved to
+- The package is published as `@zuin-technology/zap`, and the repository moved to
   `zuin-technology/zap-nodejs`. Install the new name; `@reflective-technology/zap-nodejs` gets no
   further releases.
 

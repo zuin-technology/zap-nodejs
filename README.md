@@ -1,4 +1,4 @@
-# @zuin-technology/zap-nodejs
+# @zuin-technology/zap
 
 A lightweight Node.js logger with structured logging and Express middleware, designed to match the format and philosophy of [go.uber.org/zap](https://go.uber.org/zap).
 
@@ -11,11 +11,11 @@ A lightweight Node.js logger with structured logging and Express middleware, des
 ## Installation
 
 ```bash
-npm install @zuin-technology/zap-nodejs
+npm install @zuin-technology/zap
 # or
-yarn add @zuin-technology/zap-nodejs
+yarn add @zuin-technology/zap
 # or
-pnpm add @zuin-technology/zap-nodejs
+pnpm add @zuin-technology/zap
 ```
 
 ## Usage
@@ -23,7 +23,7 @@ pnpm add @zuin-technology/zap-nodejs
 ### Basic Logger
 
 ```javascript
-import Logger from '@zuin-technology/zap-nodejs'
+import Logger from '@zuin-technology/zap'
 
 const logger = new Logger()
 
@@ -34,7 +34,7 @@ logger.error('This is an error message', { error: 'Something went wrong' })
 ### HTTP Middleware
 
 ```javascript
-import Logger from '@zuin-technology/zap-nodejs'
+import Logger from '@zuin-technology/zap'
 import express from 'express'
 
 const app = express()

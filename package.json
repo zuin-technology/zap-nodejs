@@ -1,5 +1,5 @@
 {
-  "name": "@zuin-technology/zap-nodejs",
+  "name": "@zuin-technology/zap",
   "version": "3.2.0",
   "description": "A lightweight Node.js logger with structured logging and Express middleware, designed to match the format and philosophy of go.uber.org/zap.",
   "license": "MIT",
