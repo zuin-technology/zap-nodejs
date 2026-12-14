@@ -1,9 +1,9 @@
 {
-  "name": "@reflective-technology/zap-nodejs",
+  "name": "@zuin-technology/zap-nodejs",
   "version": "3.2.0",
   "description": "A lightweight Node.js logger with structured logging and Express middleware, designed to match the format and philosophy of go.uber.org/zap.",
   "license": "MIT",
-  "author": "Reflective Technology RD Team <rd@zuin.ai> (https://www.zuin.ai)",
+  "author": "ZUIN Technology RD Team <rd@zuin.ai> (https://www.zuin.ai)",
   "main": "dist/cjs/index.js",
   "module": "dist/es/index.js",
   "types": "dist/types/index.d.ts",
@@ -18,13 +18,13 @@
     "middleware",
     "express"
   ],
-  "homepage": "https://github.com/reflective-technology/zap-nodejs",
+  "homepage": "https://github.com/zuin-technology/zap-nodejs",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/reflective-technology/zap-nodejs.git"
+    "url": "git+https://github.com/zuin-technology/zap-nodejs.git"
   },
   "bugs": {
-    "url": "https://github.com/reflective-technology/zap-nodejs/issues"
+    "url": "https://github.com/zuin-technology/zap-nodejs/issues"
   },
   "scripts": {
     "build": "rm -rf dist/cjs && rollup -c && tsc --emitDeclarationOnly --declaration --declarationMap --outDir dist/types",
