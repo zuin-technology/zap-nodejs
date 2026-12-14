@@ -1,10 +1,23 @@
 name: Release
+
+# When the version in package.json changes on main, push the matching v<version> tag, create the
+# GitHub Release, whose notes are the version's CHANGELOG.md section, and publish to npm.
+#
+# To release: bump the version in package.json, and in CHANGELOG.md
+# (https://keepachangelog.com/en/1.1.0/) move the [Unreleased] changes into a
+# "## [<version>] - YYYY-MM-DD" section with its compare link, then merge to main. Without that
+# section this workflow neither tags nor publishes.
+#
+# It also runs when only CHANGELOG.md changes: if a release was refused for a missing or wrong
+# section, the follow-up that fixes the CHANGELOG gets the version released. Versions that already
+# have a tag are skipped, so later CHANGELOG edits do nothing.
 on:
   push:
     branches:
       - main
     paths:
       - "package.json"
+      - "CHANGELOG.md"
 jobs:
   version:
     runs-on: ubuntu-latest
@@ -30,6 +43,11 @@ jobs:
           git show-ref --tags --verify --quiet -- "refs/tags/v${{ steps.get_version.outputs.value }}" &&
           echo "tagged=0" >> $GITHUB_OUTPUT ||
           echo "tagged=1" >> $GITHUB_OUTPUT
+      - name: "Check: CHANGELOG has a section for the new version"
+        if: steps.get_version.outputs.value != '0.0.0' && steps.tagged.outputs.tagged == '1'
+        env:
+          VERSION: ${{ steps.get_version.outputs.value }}
+        run: bash .github/scripts/check-changelog.sh "$VERSION"
   tag:
     runs-on: ubuntu-latest
     needs: version
@@ -52,6 +70,17 @@ jobs:
           github_token: ${{ steps.generate-token.outputs.token }}
           tag_prefix: "v"
           custom_tag: ${{ needs.version.outputs.value }}
+      - name: Release notes from CHANGELOG
+        env:
+          VERSION: ${{ needs.version.outputs.value }}
+          TAG: ${{ steps.tag_version.outputs.new_tag }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          {
+            bash .github/scripts/changelog-section.sh "$VERSION"
+            echo
+            echo "All releases: [CHANGELOG.md](https://github.com/$REPOSITORY/blob/$TAG/CHANGELOG.md)"
+          } > "$RUNNER_TEMP/release-notes.md"
       - uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd #v1.21.0
         with:
           immutableCreate: true
@@ -61,7 +90,8 @@ jobs:
           skipIfReleaseExists: true
           tag: ${{ steps.tag_version.outputs.new_tag }}
           name: Release ${{ steps.tag_version.outputs.new_tag }}
-          body: ${{ steps.tag_version.outputs.changelog }}
+          # GitHub appends the generated list of PRs after this.
+          bodyFile: ${{ runner.temp }}/release-notes.md
   publish:
     runs-on: ubuntu-latest
     needs: version
