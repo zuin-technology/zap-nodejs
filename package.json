@@ -30,7 +30,7 @@
     "build": "rm -rf dist/cjs && rollup -c && tsc --emitDeclarationOnly --declaration --declarationMap --outDir dist/types",
     "test": "vitest",
     "coverage": "vitest run --coverage",
-    "eslint": "eslint --fix \"{src,test}/**/*.ts\""
+    "eslint": "eslint --fix \"{src,tests}/**/*.ts\" \"*.{js,mjs,cjs}\""
   },
   "engines": {
     "node": "20.x || 22.x || 24.x || 26.x"
